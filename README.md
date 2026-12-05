@@ -15,6 +15,10 @@ site's chat/voice endpoints, and the daily digest pipeline.
   setup utilities (interactive; credentials are prompted for, never embedded)
 - `test_*.py`, `verify_*.py` — the test and verification suites
 - `run-*.sh`, `*.initd` — service launchers (OpenRC)
+- `start_ai.sh` — the legacy all-in-one launcher (uvicorn + ngrok +
+  Tailscale Funnel), included in sanitized form: the API key the original
+  embeds inline is replaced with the placeholder
+  `<insert_your_api_key_Here>`. The live file on the server is unchanged.
 - `requirements-*.txt` — Python dependencies for the evidence/MMS extras
 
 ## NOT in this repo (by design)
@@ -22,8 +26,6 @@ site's chat/voice endpoints, and the daily digest pipeline.
 - `phone-config.json` (and its `.bak` copies) — live configuration holding
   the Twilio credentials; the code reads it at runtime. It lives only on
   the server.
-- `start_ai.sh` — a legacy launcher that embeds an API key inline; excluded
-  rather than archived with the key in it.
 - `SMS_OPERATIONS.md`, `PORTFOLIO_AI_OPERATIONS.md` — internal operations
   manuals with live operational detail; kept on the server only.
 - All `*.bak-*` / `*.pre-*` backups, all stage directories, logs
