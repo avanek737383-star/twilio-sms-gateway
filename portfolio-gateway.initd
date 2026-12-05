@@ -1,0 +1,15 @@
+#!/sbin/openrc-run
+
+name="portfolio-gateway"
+description="Andrew Van Ek portfolio and phone AI FastAPI gateway"
+
+command="/root/myserver/run-portfolio-gateway.sh"
+command_background="yes"
+pidfile="/run/${RC_SVCNAME}.pid"
+output_log="/root/myserver/uvicorn.log"
+error_log="/root/myserver/uvicorn.log"
+
+depend() {
+    need net portfolio-model-tunnel
+    after tailscale
+}
