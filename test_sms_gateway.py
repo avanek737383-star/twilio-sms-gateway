@@ -22,7 +22,7 @@ class SmsTests(unittest.IsolatedAsyncioTestCase):
         self.path = self.tmp.name + '/sms.sqlite3'
         self.app = FastAPI()
         self.cfg = {'account_sid': 'AC' + '1'*32, 'twilio_auth_token': 'test-secret', 'public_base': 'https://example.test', 'sms_offer_resolution_enabled': False, 'sms_adaptive_notices_enabled': False, 'sms_evidence_guard_enabled': False}
-        self.owner = '+16162904236'
+        self.owner = '+16165550110'
         self.number = '+19129153851'
         self.controls = SimpleNamespace(phone=self.cfg, slots=asyncio.Semaphore(1))
         self.process = install_sms(self.app, self.controls, 'http://model.test/v1/chat/completions', 'test-model', self.path, {self.owner}, self.number)
@@ -76,7 +76,7 @@ class SmsTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(self.rows('SELECT * FROM history'), [])
 
     async def test_stranger_and_near_match_denied(self):
-        for i, number in enumerate(['+16165551234', '+161629042360']):
+        for i, number in enumerate(['+16165551234', '+161655501100']):
             await self.request({'MessageSid':'SM'+str(i)*32,'From':number,'Body':'secret stranger question'})
             await self.process()
         self.assertTrue(all(x['body']==DENIED for x in self.sent))
@@ -129,7 +129,7 @@ class SmsTests(unittest.IsolatedAsyncioTestCase):
     async def test_security(self):
         self.assertEqual(await self.request(signed=False), 403)
         self.assertEqual(await self.request({'AccountSid':'AC'+'2'*32}), 403)
-        self.assertEqual(await self.request({'To':'+13162411022'}), 400)
+        self.assertEqual(await self.request({'To':'+12025550123'}), 400)
         self.assertEqual(await self.request({'MessageSid':'bad'}), 400)
         self.assertEqual(await self.request(raw=b'From=a&From=b'), 400)
         self.assertEqual(await self.request(raw=b'x'*17000), 413)

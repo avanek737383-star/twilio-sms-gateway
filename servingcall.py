@@ -40,7 +40,7 @@ PUBLIC_AUDIO_BASE = "https://nucwol2-0--hdd.taile72a68.ts.net/audio"
 
 
 # Phone AI Rate Limiting & Whitelist Controls
-PHONE_WHITELIST = {"+16162904236", "6162904236", "16162904236"}
+PHONE_WHITELIST = {"+16165550110", "6165550110", "16165550110"}
 PHONE_CALLER_COOLDOWNS = {}
 PHONE_CALL_START_TIMES = {}
 PHONE_CONVERSATIONS = defaultdict(list)
@@ -69,8 +69,8 @@ def is_whitelisted_caller(caller_or_sid: str) -> bool:
     clean = re.sub(r"[^0-9+]", "", caller_or_sid)
     return (
         clean in PHONE_WHITELIST or
-        clean.lstrip("+1") == "6162904236" or
-        "6162904236" in clean
+        clean.lstrip("+1") == "6165550110" or
+        "6165550110" in clean
     )
 
 
@@ -204,7 +204,7 @@ WEBSITE_MODEL_NAME = "VanEk-1.5B"
 # Owner numbers for model routing: Andrew's cell + his Google Voice number
 # (the Voice number is an SMS owner number; it keeps Liquid for voice too).
 VISITOR_VOICE_MODEL = os.environ.get("PORTFOLIO_VISITOR_VOICE_MODEL", "vanek-1.5b").strip()
-VOICE_OWNER_DIGITS = ("6162904236", "6167101489")
+VOICE_OWNER_DIGITS = ("6165550110", "6165550111")
 
 
 def _number_is_voice_owner(clean: str) -> bool:
@@ -1127,8 +1127,8 @@ async def handle_call(request: Request):
     clean_caller = re.sub(r'[^0-9+]', '', caller)
     is_whitelisted = (
         clean_caller in PHONE_WHITELIST or
-        clean_caller.lstrip('+1') == "6162904236" or
-        "6162904236" in clean_caller
+        clean_caller.lstrip('+1') == "6165550110" or
+        "6165550110" in clean_caller
     )
 
     # Guard: when the model backend is not online (GPU busy with training or
@@ -1386,5 +1386,5 @@ from sms_gateway import install_sms
 install_sms(
     app, CONTROL, PORTFOLIO_MODEL_URL, PORTFOLIO_MODEL,
     "/root/myserver/private-audit/sms.sqlite3",
-    {"+16162904236", "+16167101489"}, "+19129153851",
+    {"+16165550110", "+16165550111"}, "+19129153851",
 )
